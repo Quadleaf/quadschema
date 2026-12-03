@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>QuadSchema.Provider.SqlServer</PackageId>
+    <Description>SQL Server schema reader for QuadSchema</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.0.2" />
+    <!-- Microsoft.Data.SqlClient 6.0.2 pulls in System.Security.Cryptography.Pkcs 9.0.4,
+         which is affected by GHSA-846f-f764-76mx and GHSA-2fmv-rv2c-59x7. Pin a patched version. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\QuadSchema.Core\QuadSchema.Core.csproj" />
+  </ItemGroup>
+
+</Project>

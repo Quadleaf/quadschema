@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <PackageId>QuadSchema.Cli.Postgres</PackageId>
+    <Description>CLI tool for exporting PostgreSQL database schemas to JSON</Description>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>quad-schema-postgres</ToolCommandName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="2.0.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\QuadSchema.Core\QuadSchema.Core.csproj" />
+    <ProjectReference Include="..\QuadSchema.Provider.Postgres\QuadSchema.Provider.Postgres.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,748 @@
+{
+  "metadata": {
+    "exportedAt": "2026-12-03T21:53:08.5363500\u002B00:00",
+    "quadSchemaVersion": "1.0.0",
+    "sourceDatabase": "bookstore_sample",
+    "sourceServer": "localhost:5432",
+    "sourcePlatform": "Postgres",
+    "schemasIncluded": [
+      "bookstore"
+    ]
+  },
+  "tables": [
+    {
+      "name": "author",
+      "schema": "bookstore",
+      "description": "People who write books",
+      "tableType": "Table",
+      "columns": [
+        {
+          "name": "author_id",
+          "ordinalPosition": 1,
+          "nativeType": "int4",
+          "normalizedType": "int32",
+          "numericPrecision": 32,
+          "numericScale": 0,
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isIdentity": true,
+          "isComputed": false
+        },
+        {
+          "name": "full_name",
+          "description": "Display name as printed on the cover",
+          "ordinalPosition": 2,
+          "nativeType": "varchar",
+          "normalizedType": "string",
+          "length": 200,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "birth_year",
+          "ordinalPosition": 3,
+          "nativeType": "int2",
+          "normalizedType": "int16",
+          "numericPrecision": 16,
+          "numericScale": 0,
+          "isNullable": true,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "created_at",
+          "ordinalPosition": 4,
+          "nativeType": "timestamptz",
+          "normalizedType": "datetime",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false,
+          "defaultValue": "now()"
+        }
+      ],
+      "primaryKey": {
+        "constraintName": "author_pkey",
+        "columns": [
+          {
+            "columnName": "author_id",
+            "position": 0,
+            "sortOrder": "ASC"
+          }
+        ]
+      },
+      "indexes": [],
+      "foreignKeys": []
+    },
+    {
+      "name": "book",
+      "schema": "bookstore",
+      "description": "Catalog of titles the store can sell",
+      "tableType": "Table",
+      "columns": [
+        {
+          "name": "book_id",
+          "ordinalPosition": 1,
+          "nativeType": "int4",
+          "normalizedType": "int32",
+          "numericPrecision": 32,
+          "numericScale": 0,
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isIdentity": true,
+          "isComputed": false
+        },
+        {
+          "name": "isbn",
+          "ordinalPosition": 2,
+          "nativeType": "bpchar",
+          "normalizedType": "string",
+          "length": 13,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "title",
+          "ordinalPosition": 3,
+          "nativeType": "varchar",
+          "normalizedType": "string",
+          "length": 300,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "publisher_id",
+          "ordinalPosition": 4,
+          "nativeType": "int4",
+          "normalizedType": "int32",
+          "numericPrecision": 32,
+          "numericScale": 0,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "published_on",
+          "ordinalPosition": 5,
+          "nativeType": "date",
+          "normalizedType": "date",
+          "isNullable": true,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "list_price",
+          "ordinalPosition": 6,
+          "nativeType": "numeric",
+          "normalizedType": "decimal",
+          "numericPrecision": 10,
+          "numericScale": 2,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "is_in_print",
+          "ordinalPosition": 7,
+          "nativeType": "bool",
+          "normalizedType": "boolean",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false,
+          "defaultValue": "true"
+        }
+      ],
+      "primaryKey": {
+        "constraintName": "book_pkey",
+        "columns": [
+          {
+            "columnName": "book_id",
+            "position": 0,
+            "sortOrder": "ASC"
+          }
+        ]
+      },
+      "indexes": [
+        {
+          "name": "book_isbn_key",
+          "isUnique": true,
+          "indexType": "btree",
+          "columns": [
+            {
+              "columnName": "isbn",
+              "position": 0,
+              "sortOrder": "ASC"
+            }
+          ]
+        },
+        {
+          "name": "ix_book_title",
+          "isUnique": false,
+          "indexType": "btree",
+          "columns": [
+            {
+              "columnName": "title",
+              "position": 0,
+              "sortOrder": "ASC"
+            }
+          ]
+        }
+      ],
+      "foreignKeys": [
+        {
+          "constraintName": "book_publisher_id_fkey",
+          "referencedTable": "publisher",
+          "referencedSchema": "bookstore",
+          "columnPairs": [
+            {
+              "column": "publisher_id",
+              "referencedColumn": "publisher_id"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "book_author",
+      "schema": "bookstore",
+      "tableType": "Table",
+      "columns": [
+        {
+          "name": "book_id",
+          "ordinalPosition": 1,
+          "nativeType": "int4",
+          "normalizedType": "int32",
+          "numericPrecision": 32,
+          "numericScale": 0,
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "author_id",
+          "ordinalPosition": 2,
+          "nativeType": "int4",
+          "normalizedType": "int32",
+          "numericPrecision": 32,
+          "numericScale": 0,
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "author_rank",
+          "ordinalPosition": 3,
+          "nativeType": "int2",
+          "normalizedType": "int16",
+          "numericPrecision": 16,
+          "numericScale": 0,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false,
+          "defaultValue": "1"
+        }
+      ],
+      "primaryKey": {
+        "constraintName": "book_author_pkey",
+        "columns": [
+          {
+            "columnName": "book_id",
+            "position": 0,
+            "sortOrder": "ASC"
+          },
+          {
+            "columnName": "author_id",
+            "position": 1,
+            "sortOrder": "ASC"
+          }
+        ]
+      },
+      "indexes": [],
+      "foreignKeys": [
+        {
+          "constraintName": "book_author_author_id_fkey",
+          "referencedTable": "author",
+          "referencedSchema": "bookstore",
+          "columnPairs": [
+            {
+              "column": "author_id",
+              "referencedColumn": "author_id"
+            }
+          ]
+        },
+        {
+          "constraintName": "book_author_book_id_fkey",
+          "referencedTable": "book",
+          "referencedSchema": "bookstore",
+          "columnPairs": [
+            {
+              "column": "book_id",
+              "referencedColumn": "book_id"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "customer",
+      "schema": "bookstore",
+      "tableType": "Table",
+      "columns": [
+        {
+          "name": "customer_id",
+          "ordinalPosition": 1,
+          "nativeType": "uuid",
+          "normalizedType": "uuid",
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "email",
+          "ordinalPosition": 2,
+          "nativeType": "varchar",
+          "normalizedType": "string",
+          "length": 320,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "joined_on",
+          "ordinalPosition": 3,
+          "nativeType": "date",
+          "normalizedType": "date",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        }
+      ],
+      "primaryKey": {
+        "constraintName": "customer_pkey",
+        "columns": [
+          {
+            "columnName": "customer_id",
+            "position": 0,
+            "sortOrder": "ASC"
+          }
+        ]
+      },
+      "indexes": [
+        {
+          "name": "customer_email_key",
+          "isUnique": true,
+          "indexType": "btree",
+          "columns": [
+            {
+              "columnName": "email",
+              "position": 0,
+              "sortOrder": "ASC"
+            }
+          ]
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "order_line",
+      "schema": "bookstore",
+      "tableType": "Table",
+      "columns": [
+        {
+          "name": "order_id",
+          "ordinalPosition": 1,
+          "nativeType": "int8",
+          "normalizedType": "int64",
+          "numericPrecision": 64,
+          "numericScale": 0,
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "line_no",
+          "ordinalPosition": 2,
+          "nativeType": "int2",
+          "normalizedType": "int16",
+          "numericPrecision": 16,
+          "numericScale": 0,
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "book_id",
+          "ordinalPosition": 3,
+          "nativeType": "int4",
+          "normalizedType": "int32",
+          "numericPrecision": 32,
+          "numericScale": 0,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "quantity",
+          "ordinalPosition": 4,
+          "nativeType": "int4",
+          "normalizedType": "int32",
+          "numericPrecision": 32,
+          "numericScale": 0,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "unit_price",
+          "ordinalPosition": 5,
+          "nativeType": "numeric",
+          "normalizedType": "decimal",
+          "numericPrecision": 10,
+          "numericScale": 2,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        }
+      ],
+      "primaryKey": {
+        "constraintName": "order_line_pkey",
+        "columns": [
+          {
+            "columnName": "order_id",
+            "position": 0,
+            "sortOrder": "ASC"
+          },
+          {
+            "columnName": "line_no",
+            "position": 1,
+            "sortOrder": "ASC"
+          }
+        ]
+      },
+      "indexes": [],
+      "foreignKeys": [
+        {
+          "constraintName": "order_line_book_id_fkey",
+          "referencedTable": "book",
+          "referencedSchema": "bookstore",
+          "columnPairs": [
+            {
+              "column": "book_id",
+              "referencedColumn": "book_id"
+            }
+          ]
+        },
+        {
+          "constraintName": "order_line_order_id_fkey",
+          "referencedTable": "sales_order",
+          "referencedSchema": "bookstore",
+          "columnPairs": [
+            {
+              "column": "order_id",
+              "referencedColumn": "order_id"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "publisher",
+      "schema": "bookstore",
+      "tableType": "Table",
+      "columns": [
+        {
+          "name": "publisher_id",
+          "ordinalPosition": 1,
+          "nativeType": "int4",
+          "normalizedType": "int32",
+          "numericPrecision": 32,
+          "numericScale": 0,
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isIdentity": true,
+          "isComputed": false
+        },
+        {
+          "name": "name",
+          "ordinalPosition": 2,
+          "nativeType": "varchar",
+          "normalizedType": "string",
+          "length": 200,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "country_code",
+          "ordinalPosition": 3,
+          "nativeType": "bpchar",
+          "normalizedType": "string",
+          "length": 2,
+          "isNullable": true,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        }
+      ],
+      "primaryKey": {
+        "constraintName": "publisher_pkey",
+        "columns": [
+          {
+            "columnName": "publisher_id",
+            "position": 0,
+            "sortOrder": "ASC"
+          }
+        ]
+      },
+      "indexes": [
+        {
+          "name": "publisher_name_key",
+          "isUnique": true,
+          "indexType": "btree",
+          "columns": [
+            {
+              "columnName": "name",
+              "position": 0,
+              "sortOrder": "ASC"
+            }
+          ]
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "sales_order",
+      "schema": "bookstore",
+      "tableType": "Table",
+      "columns": [
+        {
+          "name": "order_id",
+          "ordinalPosition": 1,
+          "nativeType": "int8",
+          "normalizedType": "int64",
+          "numericPrecision": 64,
+          "numericScale": 0,
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isIdentity": true,
+          "isComputed": false
+        },
+        {
+          "name": "customer_id",
+          "ordinalPosition": 2,
+          "nativeType": "uuid",
+          "normalizedType": "uuid",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "ordered_at",
+          "ordinalPosition": 3,
+          "nativeType": "timestamptz",
+          "normalizedType": "datetime",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "status",
+          "ordinalPosition": 4,
+          "nativeType": "varchar",
+          "normalizedType": "string",
+          "length": 20,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false,
+          "defaultValue": "\u0027open\u0027::character varying"
+        }
+      ],
+      "primaryKey": {
+        "constraintName": "sales_order_pkey",
+        "columns": [
+          {
+            "columnName": "order_id",
+            "position": 0,
+            "sortOrder": "ASC"
+          }
+        ]
+      },
+      "indexes": [
+        {
+          "name": "ix_sales_order_customer",
+          "isUnique": false,
+          "indexType": "btree",
+          "columns": [
+            {
+              "columnName": "customer_id",
+              "position": 0,
+              "sortOrder": "ASC"
+            },
+            {
+              "columnName": "ordered_at",
+              "position": 1,
+              "sortOrder": "ASC"
+            }
+          ]
+        }
+      ],
+      "foreignKeys": [
+        {
+          "constraintName": "sales_order_customer_id_fkey",
+          "referencedTable": "customer",
+          "referencedSchema": "bookstore",
+          "columnPairs": [
+            {
+              "column": "customer_id",
+              "referencedColumn": "customer_id"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "name": "book_catalog",
+      "schema": "bookstore",
+      "viewType": "View",
+      "columns": [
+        {
+          "name": "book_id",
+          "ordinalPosition": 1,
+          "nativeType": "int4",
+          "normalizedType": "int32",
+          "numericPrecision": 32,
+          "numericScale": 0,
+          "isNullable": true,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "title",
+          "ordinalPosition": 2,
+          "nativeType": "varchar",
+          "normalizedType": "string",
+          "length": 300,
+          "isNullable": true,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "publisher",
+          "ordinalPosition": 3,
+          "nativeType": "varchar",
+          "normalizedType": "string",
+          "length": 200,
+          "isNullable": true,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        },
+        {
+          "name": "list_price",
+          "ordinalPosition": 4,
+          "nativeType": "numeric",
+          "normalizedType": "decimal",
+          "numericPrecision": 10,
+          "numericScale": 2,
+          "isNullable": true,
+          "isPrimaryKey": false,
+          "isIdentity": false,
+          "isComputed": false
+        }
+      ],
+      "keyColumns": []
+    }
+  ],
+  "relationships": [
+    {
+      "constraintName": "book_author_author_id_fkey",
+      "primaryTable": "author",
+      "primarySchema": "bookstore",
+      "primaryColumn": "author_id",
+      "foreignTable": "book_author",
+      "foreignSchema": "bookstore",
+      "foreignColumn": "author_id",
+      "relationshipType": "OneToMany"
+    },
+    {
+      "constraintName": "book_author_book_id_fkey",
+      "primaryTable": "book",
+      "primarySchema": "bookstore",
+      "primaryColumn": "book_id",
+      "foreignTable": "book_author",
+      "foreignSchema": "bookstore",
+      "foreignColumn": "book_id",
+      "relationshipType": "OneToMany"
+    },
+    {
+      "constraintName": "book_publisher_id_fkey",
+      "primaryTable": "publisher",
+      "primarySchema": "bookstore",
+      "primaryColumn": "publisher_id",
+      "foreignTable": "book",
+      "foreignSchema": "bookstore",
+      "foreignColumn": "publisher_id",
+      "relationshipType": "OneToMany"
+    },
+    {
+      "constraintName": "order_line_book_id_fkey",
+      "primaryTable": "book",
+      "primarySchema": "bookstore",
+      "primaryColumn": "book_id",
+      "foreignTable": "order_line",
+      "foreignSchema": "bookstore",
+      "foreignColumn": "book_id",
+      "relationshipType": "OneToMany"
+    },
+    {
+      "constraintName": "order_line_order_id_fkey",
+      "primaryTable": "sales_order",
+      "primarySchema": "bookstore",
+      "primaryColumn": "order_id",
+      "foreignTable": "order_line",
+      "foreignSchema": "bookstore",
+      "foreignColumn": "order_id",
+      "relationshipType": "OneToMany"
+    },
+    {
+      "constraintName": "sales_order_customer_id_fkey",
+      "primaryTable": "customer",
+      "primarySchema": "bookstore",
+      "primaryColumn": "customer_id",
+      "foreignTable": "sales_order",
+      "foreignSchema": "bookstore",
+      "foreignColumn": "customer_id",
+      "relationshipType": "OneToMany"
+    }
+  ]
+}

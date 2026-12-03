@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>1.0.0</Version>
+    <Authors>Quadleaf</Authors>
+    <Company>Quadleaf</Company>
+    <Copyright>Copyright (c) 2026 Quadleaf</Copyright>
+    <PackageTags>database;schema;export;json;mermaid;mssql;postgres;db2;ibmi</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/Quadleaf/quadschema</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Quadleaf/quadschema</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+</Project>

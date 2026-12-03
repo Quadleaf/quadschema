@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>QuadSchema.Provider.Postgres</PackageId>
+    <Description>PostgreSQL schema reader for QuadSchema</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql" Version="10.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\QuadSchema.Core\QuadSchema.Core.csproj" />
+  </ItemGroup>
+
+</Project>

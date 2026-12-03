@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>QuadSchema.Core</PackageId>
+    <Description>Domain models and interfaces for database schema export</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="QuadSchema.Core.Tests" />
+  </ItemGroup>
+
+</Project>

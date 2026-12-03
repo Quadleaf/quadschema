@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>QuadSchema.Provider.Db2IBMi</PackageId>
+    <Description>DB2 for IBM i schema reader for QuadSchema</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Net.IBM.Data.Db2" Version="8.0.0.300" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\QuadSchema.Core\QuadSchema.Core.csproj" />
+  </ItemGroup>
+
+</Project>

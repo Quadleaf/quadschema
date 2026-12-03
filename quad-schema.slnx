@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/QuadSchema.Cli.Db2IBMi/QuadSchema.Cli.Db2IBMi.csproj" />
+    <Project Path="src/QuadSchema.Cli.Postgres/QuadSchema.Cli.Postgres.csproj" />
+    <Project Path="src/QuadSchema.Cli.SqlServer/QuadSchema.Cli.SqlServer.csproj" />
+    <Project Path="src/QuadSchema.Core/QuadSchema.Core.csproj" />
+    <Project Path="src/QuadSchema.Provider.Db2IBMi/QuadSchema.Provider.Db2IBMi.csproj" />
+    <Project Path="src/QuadSchema.Provider.Postgres/QuadSchema.Provider.Postgres.csproj" />
+    <Project Path="src/QuadSchema.Provider.SqlServer/QuadSchema.Provider.SqlServer.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/QuadSchema.Core.Tests/QuadSchema.Core.Tests.csproj" />
+    <Project Path="tests/QuadSchema.Provider.Postgres.Tests/QuadSchema.Provider.Postgres.Tests.csproj" />
+  </Folder>
+</Solution>
